@@ -1,0 +1,250 @@
+/* Configurações Gerais e Paleta de Cores (Estilo Diário Técnico) */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f4ece1; /* Cor de papel antigo/bege claro */
+    color: #2b2621; /* Marrom bem escuro para leitura confortável */
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Layout Principal com Menu Lateral */
+#sidebar {
+    width: 260px;
+    background-color: #6da5bd; /* O tom de azul/cinza original do seu layout */
+    padding: 20px 10px;
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+#sidebar h2 {
+    color: #ffffff;
+    font-size: 1.2rem;
+    text-align: center;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.3);
+}
+
+#sidebar ul {
+    list-style: none;
+}
+
+#sidebar ul li {
+    margin-bottom: 8px;
+}
+
+#sidebar ul li a {
+    display: block;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    transition: background 0.3s;
+}
+
+#sidebar ul li a:hover, #sidebar ul li a.active {
+    background-color: rgba(255, 255, 255, 0.2);
+    font-weight: bold;
+}
+
+/* Área de Conteúdo da Página */
+main {
+    margin-left: 260px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Cabeçalho Superior com Imagem de Fundo */
+header {
+    background: linear-gradient(rgba(109, 165, 189, 0.4), rgba(43, 38, 33, 0.7)), url('https://images.unsplash.com/photo-1544947950-fa07a98d237f?q=80&w=1200') no-repeat center center;
+    background-size: cover;
+    padding: 60px 40px;
+    color: white;
+}
+
+header h1 {
+    font-size: 2.8rem;
+    font-family: 'Georgia', serif;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+}
+
+/* Seção de Conteúdo */
+.content-section {
+    padding: 40px;
+    max-width: 900px;
+    line-height: 1.7;
+    font-size: 1.1rem;
+}
+
+.content-section h2 {
+    font-family: 'Georgia', serif;
+    color: #4a3e3d;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #6da5bd;
+    padding-bottom: 5px;
+}
+
+.content-section p {
+    margin-bottom: 20px;
+    text-align: justify;
+}
+
+/* Elementos Gráficos (Linha do Tempo e Cards) */
+.timeline {
+    position: relative;
+    border-left: 3px solid #6da5bd;
+    padding-left: 20px;
+    margin: 30px 0;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -27px;
+    top: 5px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: #2b2621;
+    border: 2px solid #6da5bd;
+}
+
+.timeline-date {
+    font-weight: bold;
+    color: #4a3e3d;
+    font-size: 1.2rem;
+}
+
+.grid-personagens, .grid-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.card {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 6px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    border-top: 4px solid #6da5bd;
+}
+
+.card h3 {
+    margin-bottom: 10px;
+    color: #4a3e3d;
+}
+
+/* Responsividade (Celulares e Tablets) */
+@media (max-width: 768px) {
+    body {
+        flex-direction: column;
+    }
+    
+    #sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        overflow-y: visible;
+    }
+    
+    #sidebar ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    #sidebar ul li {
+        margin: 4px;
+    }
+    
+    main {
+        margin-left: 0;
+    }
+    
+    header {
+        padding: 40px 20px;
+        text-align: center;
+    }
+    
+    header h1 {
+        font-size: 2rem;
+    }
+    
+    .content-section {
+        padding: 20px;
+    }
+}
+/* Layout da Página de Personagens */
+.grid-personagens {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.card-personagem {
+    display: flex;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    overflow: hidden;
+    align-items: center;
+    border: 1px solid #e0e0e0;
+}
+
+.foto-personagem {
+    width: 130px;
+    height: 100%;
+    min-height: 150px;
+    object-fit: cover;
+    background-color: #ddd; /* Fundo cinza caso a foto falte */
+}
+
+.info-personagem {
+    padding: 20px;
+    flex: 1;
+}
+
+.info-personagem h3 {
+    font-size: 1.3rem;
+    color: #2b2621;
+    margin-bottom: 8px;
+    font-family: Arial, sans-serif;
+}
+
+.info-personagem p {
+    font-size: 0.95rem;
+    color: #555555;
+    line-height: 1.4;
+    margin: 0;
+}
+
+/* Ajuste para telas pequenas (Celular) */
+@media (max-width: 480px) {
+    .grid-personagens {
+        grid-template-columns: 1fr;
+    }
+    .card-personagem {
+        flex-direction: column;
+        text-align: center;
+    }
+    .foto-personagem {
+        width: 100%;
+        height: 180px;
+    }
+}
